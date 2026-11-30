@@ -1,20 +1,66 @@
 # Exam project time
 
+#getting the stuff
+import numpy as np
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+
+X = np.linspace(0, 2*np.pi, 100)
+Y = np.cos(X)
+
 #import the data from PI API
 
-
 import requests
-url = "https://api.pi.delivery/v1/pi?start=0&numberOfDigits=10"
+url = "https://api.pi.delivery/v1/pi?start=0&numberOfDigits=50"
 
 response = requests.get(url)
 response.raise_for_status()
 data = response.json()
 print(data)
 
-#extract the first 10 integers of pi
-ten_data = data
-list(map(int, data.split(',')))
-#make pi chart for 10
+#extract the first 50 integers of pi
+
+#TEMOPRARY
+ten_data = "31415926535897932384626433832795028841971693993751"
+ten_data_list = list(ten_data)
+print(ten_data_list)
+
+#counting integers
+from collections import Counter
+z = ten_data_list
+zero_count = z.count("0")
+one_count = z.count("1")
+two_count = z.count("2")
+three_count = z.count("3")
+four_count = z.count("4")
+five_count = z.count("5")
+six_count = z.count("6")
+seven_count = z.count("7")
+eight_count = z.count("8")
+nine_count = z.count("9")
+
+print(zero_count, one_count, two_count, three_count)
+
+#make pi chart for 50
+
+labels = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+values = [zero_count, one_count, two_count, three_count, four_count, five_count, six_count, seven_count, eight_count, nine_count]
+
+plt.pie(values, labels=labels)
+plt.title("Simple Pi Chart")
+plt.show()
+
+#TO DO: Getting the correct amount of numbers automatically and better colours :))
+
+#fig, ax = plt.subplot()
+#ax.plot(X,Y,color='C1')
+
+
+#print(fig, ax)
+#plt.show()
+
+#fig.savefig("figure.pdf")
+#fig.show()
 
 #extract the first 100 integers of pi
 
