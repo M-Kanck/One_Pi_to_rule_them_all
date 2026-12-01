@@ -5,12 +5,12 @@ import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
-TOTAL_DIGITS = "100"
+TOTAL_DIGITS = 100
 
 #import the data from PI API
 
 import requests
-url = "https://api.pi.delivery/v1/pi?start=0&numberOfDigits=" + TOTAL_DIGITS
+url = "https://api.pi.delivery/v1/pi?start=0&numberOfDigits=" + str(TOTAL_DIGITS)
 
 response = requests.get(url)
 #response.raise_for_status()
@@ -24,6 +24,9 @@ print(clean_data)
 #counting integers
 #from collections import Counter
 def make_pi_chart(n_digits):
+    if n_digits > TOTAL_DIGITS:
+        print(f"Not enough available digits of pi, tried accessing {n_digits}, but only {TOTAL_DIGITS} were available")
+        return -1
     counters = [0] * 10
     labels = []
     values = []
@@ -40,10 +43,10 @@ def make_pi_chart(n_digits):
     #print(zero_count, one_count, two_count, three_count)
 
     plt.pie(values, labels=labels, autopct='%.2f') #autopercent
-    plt.title("Simple Pi Chart")
+    plt.title(f"Simple Pie Chart of {n_digits} Digits of Pi")
     plt.show()
 
-make_pi_chart(50)
+make_pi_chart(99)
 
 #TO DO: Getting the correct amount of numbers automatically and better colours :))
 
