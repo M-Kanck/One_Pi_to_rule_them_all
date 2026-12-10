@@ -15,7 +15,6 @@ import requests
 url = "https://api.pi.delivery/v1/pi?start=0&numberOfDigits=" + str(TOTAL_DIGITS)
 
 response = requests.get(url)
-#response.raise_for_status()
 data = response.json()
 clean_data = data['content']
 print(clean_data)
@@ -23,59 +22,78 @@ print(clean_data)
 #defines new cool colours
 colors = ["#F0F2A0", "#95A656", "#50732D","#34592E", "#1B3B1B", "#F2DAD8","#F2BBB6", "#F2A099", "#F28177", "#F26052"]
 
+#makes the counters used in two functions later 
+counters = [0] * 10
 
-#counting integers
-#from collections import Counter
+
+
+#counting integers in static chart
 def make_static_pi_chart(n_digits):
+    # error check (didn't get enough integers from API)
     if n_digits > TOTAL_DIGITS:
         print(f"Not enough available digits of pi, tried accessing {n_digits}, but only {TOTAL_DIGITS} were available")
         return -1
-    counters = [0] * 10
+    #empty lists yay
     labels = []
     values = []
 
-    #counts and lables the digits 
+    #counts the digits 
     for num in list(clean_data)[:n_digits]:
         counters[int(num)] += 1
-
+    #labels the digits
     for i in range(0, 10):
         if counters[i] > 0:
             labels.append(str(i))   #labels = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
             values.append(counters[i])        # how many we got
-    print(labels)
-    print(values)
-    #print(zero_count, one_count, two_count, three_count)
+    #print(labels)
+    #print(values)
 
 
-#makes the pie chart
+    #makes the pie chart
     plt.pie(values, labels=labels, autopct='%.2f%%', startangle = 90, colors = colors) #autopercent
-    plt.title(f"Simple Pie Chart of {n_digits} Digits of Pi")
+    plt.title(f"Simple Pie Chart of {n_digits} Digits of Pi") #the f has to be there or it dies
     plt.show()
 
-#how many integers are included in the pie chart (can't exeede the total number of integers we got from the PI API)
-#make_static_pi_chart(15)
-
+#used in the update thingy (function)
 fig, ax = plt.subplots()
-nums = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
-labels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
 
+#this is the ubdate thingy (function)
 def update(n_digits):
     ax.clear()
     ax.axis('equal')
-    
-    for num in list(clean_data)[n_digits - 1:n_digits]:
-        nums[int(num)] += 1
+    #empty lists again, resets the old ones or everything dies 
+    labels = []
+    values = []
 
-    ax.pie(nums, labels=labels, colors=colors, 
+    #counts from the second digit, or else...
+    for num in list(clean_data)[n_digits - 1:n_digits]:
+        counters[int(num)] += 1
+
+    #lables the numbers 
+    for i in range(0, 10):
+        if counters[i] > 0:
+            labels.append(str(i))   #labels = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+            values.append(counters[i])        # how many we got
+            # need to have values AND counters because values makes sure that we only include the ones with non-zero values :)
+
+    #makes the second, fancier, pi chart
+    ax.pie(values, labels=labels, colors=colors, 
             autopct='%1.1f%%', startangle = 90)
     ax.set_title(f"Fancy Pie Chart of {n_digits} Digits of Pi")
 
+def make_anime_pi_chart(n_digits):
+    # error check just in case
+    if n_digits > TOTAL_DIGITS:
+        print(f"Not enough available digits of pi, tried accessing {n_digits}, but only {TOTAL_DIGITS} were available")
+        return -1
+    
+    counters[3] = 1 # give it a starting value so it doesn't immediately die :)
+    ani = FuncAnimation(fig, update, frames=range(n_digits), repeat=False) #the animation function
+    plt.show()
 
-ani = FuncAnimation(fig, update, frames=range(10), repeat=False)
-plt.show()
-
-
-#TO DO: Getting the correct amount of numbers automatically and better colours :))
-
+#how many integers are included in the pie chart (can't exeede the total number of integers we got from the PI API)
+#choose one or else..
+#make_static_pi_chart(15)
+make_anime_pi_chart(99)
 
 #make over time graph? 
