@@ -4,7 +4,7 @@
 import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-
+from matplotlib.animation import FuncAnimation
 
 #decides how many digits we get from the PI API 
 TOTAL_DIGITS = 100
@@ -20,10 +20,13 @@ data = response.json()
 clean_data = data['content']
 print(clean_data)
 
+#defines new cool colours
+colors = ["#F0F2A0", "#95A656", "#50732D","#34592E", "#1B3B1B", "#F2DAD8","#F2BBB6", "#F2A099", "#F28177", "#F26052"]
+
 
 #counting integers
 #from collections import Counter
-def make_pi_chart(n_digits):
+def make_static_pi_chart(n_digits):
     if n_digits > TOTAL_DIGITS:
         print(f"Not enough available digits of pi, tried accessing {n_digits}, but only {TOTAL_DIGITS} were available")
         return -1
@@ -43,16 +46,34 @@ def make_pi_chart(n_digits):
     print(values)
     #print(zero_count, one_count, two_count, three_count)
 
-#Defines new cool colours
-    better_colors = ["#F0F2A0", "#95A656", "#50732D","#34592E", "#1B3B1B", "#F2DAD8","#F2BBB6", "#F2A099", "#F28177", "#F26052"]
 
 #makes the pie chart
-    plt.pie(values, labels=labels, autopct='%.2f', startangle = 90, colors = better_colors) #autopercent
+    plt.pie(values, labels=labels, autopct='%.2f%%', startangle = 90, colors = colors) #autopercent
     plt.title(f"Simple Pie Chart of {n_digits} Digits of Pi")
     plt.show()
 
 #how many integers are included in the pie chart (can't exeede the total number of integers we got from the PI API)
-make_pi_chart(15)
+#make_static_pi_chart(15)
+
+fig, ax = plt.subplots()
+nums = [0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+labels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+
+def update(n_digits):
+    ax.clear()
+    ax.axis('equal')
+    
+    for num in list(clean_data)[n_digits - 1:n_digits]:
+        nums[int(num)] += 1
+
+    ax.pie(nums, labels=labels, colors=colors, 
+            autopct='%1.1f%%', startangle = 90)
+    ax.set_title(f"Fancy Pie Chart of {n_digits} Digits of Pi")
+
+
+ani = FuncAnimation(fig, update, frames=range(10), repeat=False)
+plt.show()
+
 
 #TO DO: Getting the correct amount of numbers automatically and better colours :))
 
