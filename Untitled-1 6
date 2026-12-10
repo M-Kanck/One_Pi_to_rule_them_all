@@ -5,6 +5,8 @@ import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
+
+#decides how many digits we get from the PI API 
 TOTAL_DIGITS = 100
 
 #import the data from PI API
@@ -19,8 +21,6 @@ clean_data = data['content']
 print(clean_data)
 
 
-
-
 #counting integers
 #from collections import Counter
 def make_pi_chart(n_digits):
@@ -31,6 +31,7 @@ def make_pi_chart(n_digits):
     labels = []
     values = []
 
+    #counts and lables the digits 
     for num in list(clean_data)[:n_digits]:
         counters[int(num)] += 1
 
@@ -42,30 +43,18 @@ def make_pi_chart(n_digits):
     print(values)
     #print(zero_count, one_count, two_count, three_count)
 
-    plt.pie(values, labels=labels, autopct='%.2f') #autopercent
+#Defines new cool colours
+    better_colors = ["#F0F2A0", "#95A656", "#50732D","#34592E", "#1B3B1B", "#F2DAD8","#F2BBB6", "#F2A099", "#F28177", "#F26052"]
+
+#makes the pie chart
+    plt.pie(values, labels=labels, autopct='%.2f', startangle = 90, colors = better_colors) #autopercent
     plt.title(f"Simple Pie Chart of {n_digits} Digits of Pi")
     plt.show()
 
-make_pi_chart(99)
+#how many integers are included in the pie chart (can't exeede the total number of integers we got from the PI API)
+make_pi_chart(15)
 
 #TO DO: Getting the correct amount of numbers automatically and better colours :))
 
-#fig, ax = plt.subplot()
-#ax.plot(X,Y,color='C1')
-
-
-#print(fig, ax)
-#plt.show()
-
-#fig.savefig("figure.pdf")
-#fig.show()
-
-#extract the first 100 integers of pi
-
-#make pi chart for 100
-
-#extract the first 1000 integers of pi
-
-#make pi chart for 1000
 
 #make over time graph? 
