@@ -6,6 +6,7 @@ To illustrate these findings I will make a pi chart :D
 How to use this project: 
 If you have python downloaded and access to the internet you should be able to run this code. 
 The data presented in the chart is collected by an API and the data is available online. 
+The scripts are located in the file named Untitled-1 6
 
 Colour & design 
 The colours for the graph were extracted from two paletts from the website:
