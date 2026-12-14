@@ -19,15 +19,19 @@ These colours were selected to make the different slices of the pie chart easy t
 
 A pie chart was chosen to represent the results of this experiment due to its ability to display the relationship between different amounts at the same time. The pie chart also follows the principal of proportional ink, since the size of the pie slices are proportional to the prosentaeg taken up by the numbers. 
 
+API reference:
+The API used was
+https://api.pi.delivery/v1/pi?start=0&numberOfDigits=
+
 Credits: 
-powerpoints, tuv, stack overflow 
+I'd like to credit the PowerPoints slides form the workshops, my good friend who brainstormed issues with me and all the strangers on stack overflow that had similar problems of their own. 
 
 License:
-This prooject is licensed under a GNU General Public License v3.0
+This project is licensed under a GNU General Public License v3.0
 
-Author:
-
-    GitHub: M-Kanck
+Author: Maja Daldorff Kanck
+GitHub: [M-Kanck](https://github.com/M-Kanck)
 
 AI decleration: 
+https://chat.uit.no/ was used to talk through and to offer suggestions to some issues, although this was mostly a last resort. 
 
