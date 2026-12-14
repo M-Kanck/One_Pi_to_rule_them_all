@@ -51,7 +51,7 @@ def make_static_pi_chart(n_digits):
 
     #makes the pie chart
     plt.pie(values, labels=labels, autopct='%.2f%%', startangle = 90, colors = colors) #autopercent
-    plt.title(f"Simple Pie Chart of {n_digits} Digits of Pi") #the f has to be there or it dies
+    plt.title(f"Simple Pie Chart of {n_digits} Digits of Pi") #the f has to be there or it dies (f = formated string)
     plt.show()
 
 #used in the update thingy (function)
@@ -89,11 +89,11 @@ def make_anime_pi_chart(n_digits):
     
     counters[3] = 1 # give it a starting value so it doesn't immediately die :)
     ani = FuncAnimation(fig, update, frames=range(n_digits), repeat=False) #the animation function
+    ani.save('Animated_pi_chart.gif')
     plt.show()
 
 #how many integers are included in the pie chart (can't exeede the total number of integers we got from the PI API)
 #choose one or else..
-#make_static_pi_chart(15)
-make_anime_pi_chart(99)
 
-#make over time graph? 
+#make_static_pi_chart(999)
+make_anime_pi_chart(10)
