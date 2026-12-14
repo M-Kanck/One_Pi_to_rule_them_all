@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
 #decides how many digits we get from the PI API 
-TOTAL_DIGITS = 100
+TOTAL_DIGITS = 1000
 
 #import the data from PI API
 
@@ -89,11 +89,11 @@ def make_anime_pi_chart(n_digits):
     
     counters[3] = 1 # give it a starting value so it doesn't immediately die :)
     ani = FuncAnimation(fig, update, frames=range(n_digits), repeat=False) #the animation function
-    ani.save('Animated_pi_chart.gif')
+    ani.save('Animated_999_digit_pi_chart.gif')
     plt.show()
 
 #how many integers are included in the pie chart (can't exeede the total number of integers we got from the PI API)
 #choose one or else..
 
 #make_static_pi_chart(999)
-make_anime_pi_chart(10)
+make_anime_pi_chart(999)
